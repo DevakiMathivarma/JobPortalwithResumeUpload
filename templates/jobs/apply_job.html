@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Apply for {{ job.title }}</h2>
+<p>{{ job.description }}</p>
+
+{% if resume %}
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary">Submit Application</button>
+    </form>
+{% else %}
+    <p>You need to <a href="{% url 'upload_resume' %}">upload a resume</a> first.</p>
+{% endif %}
+{% endblock %}

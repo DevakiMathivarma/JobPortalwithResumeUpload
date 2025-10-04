@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Resumes</h2>
+<ul>
+  {% for r in resumes %}
+    <li>{{ r.title }} — <a href="{{ r.file.url }}" target="_blank">Download</a> (Uploaded: {{ r.uploaded_at }})</li>
+  {% empty %}
+    <li>No resumes uploaded.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

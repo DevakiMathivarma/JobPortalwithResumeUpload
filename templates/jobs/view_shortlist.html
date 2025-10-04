@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h2>Shortlisted Candidates for {{ job.title }}</h2>
+
+    <div class="list-container">
+        {% for s in shortlists %}
+        <div class="list-item job-card">
+            <p><strong>Candidate:</strong> {{ s.candidate.username }}</p>
+            <p><strong>Shortlisted At:</strong> {{ s.shortlisted_at }}</p>
+            <p>
+                <a href="{% url 'schedule_interview' job_pk=job.id candidate_pk=s.candidate.id %}">
+                    Schedule Interview
+                </a>
+            </p>
+        </div>
+        {% empty %}
+        <p>No shortlisted candidates yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

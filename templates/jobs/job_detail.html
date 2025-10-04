@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <!-- Job Title Card -->
+    <div class="list-item job-card">
+        <h2>{{ job.title }}</h2>
+        <p>{{ job.description|linebreaks }}</p>
+        <p><strong>Employer:</strong> {{ job.employer.profile.company|default:job.employer.username }}</p>
+    </div>
+
+    <!-- Shortlist Candidates (Admin/Employer only) -->
+    {% if can_shortlist %}
+    <div class="list-item job-card">
+        <h3>Shortlist Candidates</h3>
+        <div class="list-container">
+            {% for resume in resumes %}
+            <div class="list-item">
+                <p><strong>{{ resume.owner.username }}</strong></p>
+                <p>
+                    <a href="{{ resume.file.url }}" target="_blank">View Resume</a>
+                </p>
+                <p>
+                    <a href="{% url 'shortlist_candidate' job_pk=job.id candidate_pk=resume.owner.id %}">Shortlist</a> |
+                    <a href="{% url 'schedule_interview' job_pk=job.id candidate_pk=resume.owner.id %}">Schedule Interview</a>
+                </p>
+            </div>
+            {% empty %}
+            <p>No candidates found</p>
+            {% endfor %}
+        </div>
+        <p><a href="{% url 'view_shortlist' job_pk=job.id %}">View Shortlisted Candidates</a></p>
+    </div>
+    {% endif %}
+
+    <!-- Already Shortlisted -->
+    <div class="list-item job-card">
+        <h3>Shortlisted Candidates</h3>
+        <div class="list-container">
+            {% for s in shortlisted %}
+            <div class="list-item">
+                <p><strong>{{ s.candidate.username }}</strong></p>
+                <p>{{ s.note }}</p>
+                <p><small>Shortlisted at: {{ s.shortlisted_at }}</small></p>
+            </div>
+            {% empty %}
+            <p>No one shortlisted yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

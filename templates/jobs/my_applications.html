@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h2>My Applications</h2>
+
+    <div class="list-container">
+        {% for app in applications %}
+        <div class="list-item job-card">
+            <h3>{{ app.job.title }}</h3>
+            <p><strong>Status:</strong> {{ app.status }}</p>
+            <p><small>Applied on: {{ app.applied_on }}</small></p>
+            <p>
+                <a href="{% url 'job_detail' app.job.id %}">View Job Details</a>
+            </p>
+        </div>
+        {% empty %}
+        <p>You haven't applied to any jobs yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
